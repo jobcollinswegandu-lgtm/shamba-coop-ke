@@ -1,0 +1,12 @@
+{
+"name": "shamba-coop-ke",
+"version": "1.0.0",
+"description": "Zero-dependency Kenyan dairy & coffee cooperative farmer weigh-in, agrovet input credit offset, and batch M-Pesa B2C payroll engine built on Node.js & SQLite.",
+"main": "src/server.js",
+"scripts": {
+"start": "node src/server.js",
+"test": "node --test"
+},
+"author": "Jobcollins Kimanthi gologer.ke@gmail.com",
+"license": "MIT"
+}
