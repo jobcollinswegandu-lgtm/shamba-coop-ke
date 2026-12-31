@@ -67,7 +67,18 @@ function createApp(store) {
         });
         return res.end(lines.join('\n'));
       }
-      sendJson(res, 404, { error: 'Not Found' });
+      if (req.method === 'POST' && url.pathname === '/api/admin/backup') {
+      const dir = path.join(process.cwd(), 'data', 'backups');
+      fs.mkdirSync(dir, { recursive: true });
+      const file = path.join(dir, `shamba-coop-${Date.now()}.sqlite`);
+      store.db.exec(`VACUUM INTO '${file.replace(/'/g, "''")}'`);
+      return sendJson(res, 201, { ok: true, filename: path.basename(file), bytes: fs.statSync(file).size });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/demo/seed') {
+      seedSandbox(store);
+      return sendJson(res, 200, { ok: true, seededAt: new Date().toISOString() });
+    }
+    sendJson(res, 404, { error: 'Not Found' });
     } catch (err) {
       sendJson(res, 400, { error: err.message });
     }
